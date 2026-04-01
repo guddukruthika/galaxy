@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kruthika | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            color: white;
+            background: black;
+            overflow-x: hidden;
+        }
+
+        /* 🌌 Stars background */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            background: rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* SECTIONS */
+        section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* HERO */
+        .hero h1 {
+            font-size: 40px;
+        }
+
+        .typing {
+            border-right: 3px solid white;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 3s steps(20) forwards;
+        }
+
+        @keyframes typing {
+            to { width: 220px; }
+        }
+
+        /* BUTTON */
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px white;
+        }
+
+        /* ABOUT CARD */
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: 0.5s;
+        }
+
+        /* 🖱 3D hover */
+        .card:hover {
+            transform: rotateY(10deg) rotateX(10deg);
+        }
+
+        /* SCROLL ANIMATION */
+        .hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 📱 MOBILE */
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- 🌌 Stars Canvas -->
+    <canvas id="stars"></canvas>
+
+    <!-- 🔊 Background Music -->
+    <audio autoplay loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Hi, I'm Kruthika 👋</h1>
+        <p class="typing">Frontend Developer</p>
+        <button class="btn">Explore</button>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="hidden">
+        <div class="card">
+            <h2>About Me</h2>
+            <p>
+                I am a dedicated and enthusiastic degree student with a strong interest in web development. 
+                I enjoy creating visually appealing and interactive websites using HTML and CSS. 
+                I am constantly learning new technologies and improving my skills to build modern and user-friendly designs. 
+                My goal is to become a professional frontend developer and contribute to innovative digital experiences.
+            </p>
+        </div>
+    </section>
+
+    <!-- 🌌 Stars Script -->
+    <script>
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let stars = [];
+
+        for(let i=0; i<100; i++){
+            stars.push({
+                x: Math.random()*canvas.width,
+                y: Math.random()*canvas.height,
+                radius: Math.random()*2
+            });
+        }
+
+        function drawStars(){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = "white";
+
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI*2);
+                ctx.fill();
+
+                s.y += 0.5;
+                if(s.y > canvas.height) s.y = 0;
+            });
+
+            requestAnimationFrame(drawStars);
+        }
+
+        drawStars();
+
+        /* 🎬 Scroll Animation */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add("show");
+                }
+            });
+        });
+
+        document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
